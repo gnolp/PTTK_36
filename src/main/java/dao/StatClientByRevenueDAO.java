@@ -8,11 +8,11 @@ import java.util.Date;
 import java.util.List;
 
 import model.Client;
-import model.StatClient;
+import model.StatClientByRevenue;
 
-public class StatClientDAO extends DAO{
-	public List<StatClient> getStatisticInTime(Date startDate, Date endDate){
-		List<StatClient> list = new  ArrayList<>();
+public class StatClientByRevenueDAO extends DAO{
+	public List<StatClientByRevenue> getStatisticInTime(Date startDate, Date endDate){
+		List<StatClientByRevenue> list = new  ArrayList<>();
 		String sql = "SELECT\r\n"
 				+ "    m.id AS client_id,\r\n"
 				+ "    m.name AS client_name,\r\n"
@@ -39,7 +39,7 @@ public class StatClientDAO extends DAO{
 
             ResultSet rs = p.executeQuery();
             while(rs.next()) {
-                StatClient client = new StatClient();
+                StatClientByRevenue client = new StatClientByRevenue();
                 client.setId(rs.getString("client_id"));
                 client.setName(rs.getString("client_name"));
                 client.setTotalRevenue(rs.getBigDecimal("revenue"));

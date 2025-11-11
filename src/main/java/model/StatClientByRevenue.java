@@ -2,18 +2,18 @@ package model;
 
 import java.math.BigDecimal;
 
-public class StatClient {
+public class StatClientByRevenue {
 	private String name;
 	private String id;
 	private BigDecimal totalRevenue;
 	private String phone;
-	public StatClient(String name, String id, BigDecimal totalRevenue) {
+	public StatClientByRevenue(String name, String id, BigDecimal totalRevenue) {
 		super();
 		this.name = name;
 		this.id = id;
 		this.totalRevenue = totalRevenue;
 	}
-	public StatClient() {
+	public StatClientByRevenue() {
 		// TODO Auto-generated constructor stub
 	}
 	public String getPhone() {

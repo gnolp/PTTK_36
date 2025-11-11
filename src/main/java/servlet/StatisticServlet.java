@@ -1,4 +1,4 @@
-package Controller;
+package servlet;
 
 import java.io.IOException;
 import java.text.ParseException;
@@ -11,7 +11,7 @@ import java.util.Optional;
 import dao.ClientDAO;
 import dao.OrderDAO;
 import dao.OrderDetailDAO;
-import dao.StatClientDAO;
+import dao.StatClientByRevenueDAO;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -22,17 +22,17 @@ import jakarta.servlet.http.HttpSession;
 import model.Client;
 import model.Order;
 import model.OrderDetail;
-import model.StatClient;
+import model.StatClientByRevenue;
 
 @WebServlet("/StatisticServlet")
 public class StatisticServlet extends HttpServlet {
-    private StatClientDAO statClientDAO;
+    private StatClientByRevenueDAO statClientDAO;
     private OrderDAO orderDAO;
     private ClientDAO clientDAO;
     private OrderDetailDAO orderDetailDAO;
     @Override
     public void init() throws ServletException {
-    	statClientDAO = new StatClientDAO();
+    	statClientDAO = new StatClientByRevenueDAO();
         orderDAO = new OrderDAO();
         clientDAO = new ClientDAO();
         orderDetailDAO = new OrderDetailDAO();
@@ -42,7 +42,22 @@ public class StatisticServlet extends HttpServlet {
             throws ServletException, IOException {
         String action = request.getParameter("action");
         System.out.println("Action: " + action);
-        
+        HttpSession session = request.getSession(false);
+        if (session == null || session.getAttribute("role") == null) {
+            response.sendRedirect(request.getContextPath() + "/Login.jsp");
+            return;
+        }
+
+        String role = (String) session.getAttribute("role");
+        if (!"admin".equals(role)) {
+            response.sendRedirect(request.getContextPath() + "/Login.jsp");
+            return;
+        }
+        if(action == null) {
+        	RequestDispatcher dispatcher = request.getRequestDispatcher("/ManagerHomeView.jsp");
+            dispatcher.forward(request, response);
+            return;
+        }
         try {
             switch (action) {
                 case "goToManagerHome":
@@ -107,7 +122,7 @@ public class StatisticServlet extends HttpServlet {
         }
         
         // Fetch client statistics data
-        List<StatClient> clients = statClientDAO.getStatisticInTime(startDate, endDate);
+        List<StatClientByRevenue> clients = statClientDAO.getStatisticInTime(startDate, endDate);
         
         // Convert dates to HTML date format (YYYY-MM-DD) for display
         String htmlStartDate = convertToHtmlDateFormat(startDateStr);

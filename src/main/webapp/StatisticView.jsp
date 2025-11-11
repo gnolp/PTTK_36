@@ -236,6 +236,16 @@
             right: 0;
             height: 40px;
         }
+        .admin-section a {
+		    text-decoration: none;
+		    color: black;
+		}
+		
+		.admin-section a:hover {
+		    text-decoration: none;
+		    color: black;
+		}
+        
     </style>
 </head>
 <body>
@@ -248,8 +258,10 @@
     <div class="sidebar">
         <!-- Admin Section -->
         <div class="admin-section">
-            <i class="bi bi-house"></i>
-            <strong>Admin</strong>
+            <a href="${pageContext.request.contextPath}/StatisticServlet" class="admin-section">
+			    <i class="bi bi-house"></i>
+			    <strong>Admin</strong>
+			</a>
         </div>
         
         <!-- Statistics Dropdown -->

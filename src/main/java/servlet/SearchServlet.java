@@ -1,4 +1,4 @@
-package Controller;
+package servlet;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -46,12 +46,13 @@ public class SearchServlet extends HttpServlet {
 	private void searchProductByKeyword(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String key = request.getParameter("keyword");
 		System.out.println(key);
+		
 		List<Goods> goods = goodsDAO.getGoodsByKeyword(key);
 		for(Goods x: goods) {
 			System.out.println(x.getName());
 		}
 		request.setAttribute("results", goods);
-		
+		request.setAttribute("key", key);
         request.getRequestDispatcher("/resultSearchView.jsp").forward(request, response);
 
 	}

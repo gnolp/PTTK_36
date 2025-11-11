@@ -80,11 +80,11 @@
         <div class="col main-content px-5 py-4">
             <!-- Search bar -->
             <div class="d-flex align-items-center mb-4">
-                <form class="d-flex align-items-center" action="${pageContext.request.contextPath}/SearchServlet" method="get">
+                <form class="d-flex align-items-center" action="${pageContext.request.contextPath}/SearchServlet" method="get" onsubmit="return validateSearch(event)">
                     <div class="search-bar d-flex align-items-center">
                         <i class="bi bi-list fs-5 me-2"></i>
                         <input type="hidden" name="action" value="search">
-                        <input type="text" name="keyword" placeholder="Enter something here!" />
+                        <input id ="keyword" type="text" name="keyword" required placeholder="Enter something here!" />
                         <button type="submit" class="btn p-0"><i class="bi bi-search"></i></button>
                     </div>
                 </form>
@@ -133,13 +133,32 @@
 <script>
 	document.addEventListener("DOMContentLoaded", function(){
 		var resultSize = ${resultSize != null ? resultSize : 0};
-
+		var key = "${key}";
 		if(resultSize > 0){
 			document.getElementById("tilResults").style.display = "block";
 			document.getElementById("results").textContent = resultSize + " kết quả";
 			document.getElementById("results").style.display = "block";
+			document.getElementById("keyword").value = key;
+		}
+		else if(key.length>0){
+			document.getElementById("tilResults").style.display = "block";
+			document.getElementById("results").textContent = "Không có kết quả phù hợp!";
+			document.getElementById("results").style.display = "block";
+			document.getElementById("keyword").value = key;
 		}
 	});
+	function validateSearch(event) {
+	    const input = document.getElementById('keyword');
+	    const trimmed = input.value.trim();
+	    if (trimmed === "") {
+
+	        alert("Please enter a keyword!");
+	        event.preventDefault();
+	        return false;
+	    }
+	    input.value = trimmed;
+	    return true;
+	};
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
